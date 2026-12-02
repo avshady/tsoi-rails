@@ -28,6 +28,12 @@ Rails.application.configure do
   # Change to :null_store to avoid any caching.
   config.cache_store = :memory_store
 
+  # Emails are written to the log, not sent. Preview them at /rails/mailers.
+  # Set RESEND_API_KEY to send real ones through Resend.
+  config.action_mailer.delivery_method = ENV["RESEND_API_KEY"].present? ? :resend : :test
+  config.action_mailer.raise_delivery_errors = true
+  config.action_mailer.default_url_options = { host: "localhost", port: 3000 }
+
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log
 

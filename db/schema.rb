@@ -10,13 +10,14 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_000001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_000002) do
   create_table "award_nominations", charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.text "achievement", null: false
     t.text "admin_notes"
     t.text "attribution"
     t.string "category", null: false
     t.string "city", null: false
+    t.datetime "confirmation_sent_at"
     t.string "contact_email", null: false
     t.string "contact_name", null: false
     t.string "contact_phone", null: false

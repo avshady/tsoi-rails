@@ -55,6 +55,11 @@ Rails.application.configure do
   # the I18n.default_locale when a translation cannot be found).
   config.i18n.fallbacks = true
 
+  # Award nomination confirmations go out through Resend's HTTPS API (config/initializers/resend_delivery.rb).
+  config.action_mailer.delivery_method = :resend
+  config.action_mailer.raise_delivery_errors = true
+  config.action_mailer.default_url_options = { host: "theschoolsofindia.org", protocol: "https" }
+
   # Do not dump schema after migrations.
   config.active_record.dump_schema_after_migration = false
 

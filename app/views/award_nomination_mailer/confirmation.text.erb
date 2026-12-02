@@ -1,0 +1,26 @@
+AWARDS & RECOGNITION: we've received your nomination
+
+Hi <%= @first_name %>,
+
+Thank you for nominating <%= @nomination.nominee_name %> for <%= AwardNomination.numbered(@nomination.category) %> at The Schools of India Summit Awards & Recognition. Here's a copy of what you sent us.
+
+Reference:  <%= @reference %>
+Nominating: <%= @nomination.nomination_type == "Individual" ? "An individual" : "A school" %>
+Category:   <%= AwardNomination.numbered(@nomination.category) %>
+Nominee:    <%= @nomination.nominee_name %><%= ", #{@nomination.designation}" if @nomination.designation.present? %><%= " · #{@nomination.school_name}" if @nomination.school_name.present? %>
+Location:   <%= [ @nomination.city, @nomination.state ].compact_blank.join(", ") %>
+Evidence:
+<% @nomination.evidence_urls.each do |url| %>
+  <%= url %>
+<% end %>
+
+WHAT HAPPENS NEXT
+1. Our team reviews every nomination and the evidence shared. Please keep the links viewable by anyone with the link.
+2. We'll contact you at <%= @nomination.contact_email %> or <%= @nomination.contact_phone %> about the next steps.
+3. Participation is ₹25,000 + GST per recognition, with Summit entry included. Exact inclusions are confirmed with you before booking.
+
+Nominating in another category? Please submit the nomination form again for each one: https://theschoolsofindia.org/summit#nominate
+To correct anything, just reply to this email and quote <%= @reference %>.
+
+Warm regards,
+The Schools of India Summit team

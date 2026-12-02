@@ -84,6 +84,8 @@ Rails.application.routes.draw do
 
     # Inquiries
     resources :inquiries, only: [ :index, :destroy ]
-    resources :award_nominations, only: [ :index, :show, :update, :destroy ]
+    resources :award_nominations, only: [ :index, :show, :update, :destroy ] do
+      post :resend_confirmation, on: :member
+    end
   end
 end

@@ -18,8 +18,11 @@ class AwardNominationsController < ApplicationController
 
     if @award_nomination.save
       first_name = @award_nomination.contact_name.split.first.presence || "there"
+      emailed = send_confirmation(@award_nomination)
       flash[:notice] = "Thanks #{first_name}! We've received the nomination for #{@award_nomination.nominee_name} " \
-                       "(#{@award_nomination.category}). Our team will review it and be in touch."
+                       "(#{@award_nomination.category}). " +
+                       (emailed ? "A confirmation is on its way to #{@award_nomination.contact_email}. " : "") +
+                       "Our team will review it and be in touch."
       flash[:back_path]  = summit_path(anchor: "awards")
       flash[:back_label] = "Back to the Summit"
       redirect_to "/thank-you"
@@ -29,6 +32,18 @@ class AwardNominationsController < ApplicationController
   end
 
   private
+
+  # The nomination is already saved; a mail failure must never lose it or show the visitor an error.
+  def send_confirmation(nomination)
+    return false unless AwardNominationMailer.sending_enabled?
+
+    AwardNominationMailer.confirmation(nomination).deliver_now
+    nomination.update_column(:confirmation_sent_at, Time.current)
+    true
+  rescue StandardError => e
+    Rails.logger.error("[awards] confirmation email for nomination ##{nomination.id} failed: #{e.class}: #{e.message}")
+    false
+  end
 
   def nomination_params
     params.require(:award_nomination).permit(

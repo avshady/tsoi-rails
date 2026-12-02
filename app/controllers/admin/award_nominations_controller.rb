@@ -2,7 +2,7 @@ module Admin
   class AwardNominationsController < BaseController
     layout "admin"
 
-    before_action :set_nomination, only: [ :show, :update, :destroy ]
+    before_action :set_nomination, only: [ :show, :update, :destroy, :resend_confirmation ]
 
     def index
       @nominations = AwardNomination.recent
@@ -31,6 +31,15 @@ module Admin
       else
         render :show, status: :unprocessable_entity
       end
+    end
+
+    def resend_confirmation
+      AwardNominationMailer.confirmation(@nomination).deliver_now
+      @nomination.update_column(:confirmation_sent_at, Time.current)
+      redirect_to admin_award_nomination_path(@nomination), notice: "Confirmation emailed to #{@nomination.contact_email}."
+    rescue StandardError => e
+      Rails.logger.error("[awards] resend confirmation for nomination ##{@nomination.id} failed: #{e.class}: #{e.message}")
+      redirect_to admin_award_nomination_path(@nomination), alert: "The email couldn't be sent: #{e.message.truncate(160)}"
     end
 
     def destroy

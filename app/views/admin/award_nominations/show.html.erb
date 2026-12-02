@@ -85,6 +85,20 @@
         <% if @nomination.contact_role.present? %><dt>Relationship</dt><dd><%= @nomination.contact_role %></dd><% end %>
         <dt>Email</dt><dd><a href="mailto:<%= @nomination.contact_email %>" style="color:#821E25;"><%= @nomination.contact_email %></a></dd>
         <dt>Phone</dt><dd><a href="tel:<%= @nomination.contact_phone.gsub(/[^\d+]/, "") %>" style="color:#821E25;"><%= @nomination.contact_phone %></a></dd>
+        <dt>Confirmation</dt>
+        <dd>
+          <% if @nomination.confirmation_sent_at %>
+            Emailed <%= @nomination.confirmation_sent_at.strftime("%-d %b %Y, %-l:%M %p") %>
+          <% else %>
+            <span style="color:#b45309;">Not sent</span>
+          <% end %>
+          <% if AwardNominationMailer.sending_enabled? %>
+            <%= button_to (@nomination.confirmation_sent_at ? "Resend" : "Send now"), resend_confirmation_admin_award_nomination_path(@nomination),
+                  method: :post, class: "del-btn", style: "margin-top:6px; padding:4px 10px;" %>
+          <% else %>
+            <div style="font-size:11px; color:rgba(0,0,0,0.45); margin-top:4px;">Email sending isn't set up yet (RESEND_API_KEY).</div>
+          <% end %>
+        </dd>
         <% if @nomination.attribution.present? %><dt>Source</dt><dd style="font-size:11px; color:rgba(0,0,0,0.5);"><%= @nomination.attribution %></dd><% end %>
       </dl>
     </div>
