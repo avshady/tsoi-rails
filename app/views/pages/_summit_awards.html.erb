@@ -1,0 +1,132 @@
+<% nomination = @award_nomination || AwardNomination.new(nomination_type: "School") %>
+<% individual = nomination.nomination_type == "Individual" %>
+<section class="section awards-section" id="awards" aria-labelledby="awards-title">
+<div class="wrap">
+<p class="eyebrow">BLUEPRINT 2040 · AWARDS &amp; RECOGNITION</p>
+<div class="section-heading">
+<h2 id="awards-title">Recognising the schools and people<br><em>designing for 2040.</em></h2>
+<p>Nominate your school, or yourself, across 30 categories for schools and individuals. Recognition at The Schools of India Summit · 10th January 2027 · The Westin, Koregaon Park, Pune.</p>
+</div>
+
+<div class="awards-categories">
+<div class="awards-group">
+<div class="awards-group-head"><h3>School Categories</h3><span>20 categories</span></div>
+<ol class="awards-list">
+<% AwardNomination::SCHOOL_CATEGORIES.each_with_index do |category, i| %>
+<li><span><%= format("%02d", i + 1) %></span><%= category %></li>
+<% end %>
+</ol>
+</div>
+<div class="awards-group">
+<div class="awards-group-head"><h3>Individual Categories</h3><span>10 categories</span></div>
+<ol class="awards-list">
+<% AwardNomination::INDIVIDUAL_CATEGORIES.each_with_index do |category, i| %>
+<li><span><%= i + 21 %></span><%= category %></li>
+<% end %>
+</ol>
+</div>
+</div>
+
+<div class="awards-fee">
+<strong>Participation: ₹25,000 <small>+ GST</small> per recognition</strong>
+<p>Summit entry included. Exact entry entitlement and package inclusions will be confirmed before booking.</p>
+</div>
+
+<div class="booking awards-nominate" id="nominate">
+<div>
+<p class="eyebrow">NOMINATE</p>
+<h3>Put your school, or yourself, forward.</h3>
+<ol class="awards-steps">
+<li><strong>Choose a category.</strong> One nomination per category. Submit the form again for each additional category.</li>
+<li><strong>Tell us the story.</strong> What was done, for whom, and what changed as a result.</li>
+<li><strong>Share your evidence.</strong> Links to photographs, videos, reports, certificates or press coverage on Google Drive, Dropbox, YouTube or your website. Set them so anyone with the link can view them.</li>
+<li><strong>We review and get in touch.</strong> The TSOI team reviews every nomination and contacts you about the next steps.</li>
+</ol>
+</div>
+
+<%= form_with url: summit_award_nominations_path, scope: :award_nomination, local: true, class: "enquiry-form awards-form", id: "award-nomination-form" do |f| %>
+<% if nomination.errors.any? %>
+<div class="form-alert awards-errors" role="alert" tabindex="-1">
+<p>Please fix the following and submit again:</p>
+<ul><% nomination.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+</div>
+<% end %>
+
+<fieldset class="awards-type">
+<legend>I am nominating</legend>
+<label class="awards-choice"><input type="radio" name="award_nomination[nomination_type]" value="School" <%= "checked" unless individual %> required> A school</label>
+<label class="awards-choice"><input type="radio" name="award_nomination[nomination_type]" value="Individual" <%= "checked" if individual %>> An individual</label>
+</fieldset>
+
+<label>Award category
+<select name="award_nomination[category]" required id="award-category">
+<option value="">Select a category</option>
+<optgroup label="School categories" data-type="School">
+<% AwardNomination::SCHOOL_CATEGORIES.each do |c| %><option value="<%= c %>" <%= "selected" if nomination.category == c %>><%= AwardNomination.numbered(c) %></option><% end %>
+</optgroup>
+<optgroup label="Individual categories" data-type="Individual">
+<% AwardNomination::INDIVIDUAL_CATEGORIES.each do |c| %><option value="<%= c %>" <%= "selected" if nomination.category == c %>><%= AwardNomination.numbered(c) %></option><% end %>
+</optgroup>
+</select>
+</label>
+
+<div class="form-grid">
+<label><span data-school-label="School name" data-individual-label="Nominee’s full name"><%= individual ? "Nominee’s full name" : "School name" %></span>
+<input name="award_nomination[nominee_name]" value="<%= nomination.nominee_name %>" required maxlength="200">
+</label>
+<label class="awards-individual-only">Nominee’s designation
+<input name="award_nomination[designation]" value="<%= nomination.designation %>" maxlength="200" placeholder="e.g. Principal, Science teacher">
+</label>
+<label class="awards-individual-only">Nominee’s school / organisation
+<input name="award_nomination[school_name]" value="<%= nomination.school_name %>" maxlength="200">
+</label>
+<label>City <input name="award_nomination[city]" value="<%= nomination.city %>" required maxlength="200" autocomplete="address-level2">
+</label>
+<label>State <input name="award_nomination[state]" value="<%= nomination.state %>" maxlength="200" autocomplete="address-level1">
+</label>
+<label>School website <small>(optional)</small><input name="award_nomination[website]" value="<%= nomination.website %>" maxlength="500" inputmode="url" placeholder="https://">
+</label>
+</div>
+
+<label>Why this nomination?
+<textarea name="award_nomination[achievement]" rows="6" required maxlength="5000" placeholder="Describe the work, who it served and what changed as a result. Numbers, timelines and outcomes help the jury."><%= nomination.achievement %></textarea>
+</label>
+
+<label>Links to photographs and evidence
+<textarea name="award_nomination[evidence_links]" rows="3" required placeholder="https://drive.google.com/…&#10;https://youtu.be/…"><%= nomination.evidence_links %></textarea>
+<span class="awards-hint">One link per line, up to 10. Photographs, videos, reports, certificates or press coverage. Make sure anyone with the link can view it.</span>
+</label>
+
+<label>What do the links show? <small>(optional)</small>
+<textarea name="award_nomination[evidence_notes]" rows="2" maxlength="2000"><%= nomination.evidence_notes %></textarea>
+</label>
+
+<p class="eyebrow awards-subhead">YOUR DETAILS</p>
+<div class="form-grid">
+<label>Your full name <input name="award_nomination[contact_name]" value="<%= nomination.contact_name %>" required maxlength="200" autocomplete="name">
+</label>
+<label>Your relationship to the nominee
+<select name="award_nomination[contact_role]">
+<% [ "I am the nominee", "School leadership / management", "Colleague / staff", "Parent / community member", "Other" ].each do |r| %>
+<option <%= "selected" if nomination.contact_role == r %>><%= r %></option>
+<% end %>
+</select>
+</label>
+<label>Email <input type="email" name="award_nomination[contact_email]" value="<%= nomination.contact_email %>" required maxlength="254" autocomplete="email">
+</label>
+<label>Phone <input type="tel" name="award_nomination[contact_phone]" value="<%= nomination.contact_phone %>" required maxlength="30" autocomplete="tel">
+</label>
+</div>
+
+<div class="awards-honeypot" aria-hidden="true"><label>Leave this empty <input name="company_url" tabindex="-1" autocomplete="off"></label></div>
+
+<label class="awards-consent"><input type="checkbox" name="award_nomination[consent]" value="1" required>
+<span>The information and links are accurate and may be shared with the jury. I understand participation is ₹25,000 + GST per recognition, with details confirmed by the TSOI team before booking.</span>
+</label>
+
+<p class="form-note">We use these details to review the nomination and contact you. <a href="#privacy">Privacy Policy</a></p>
+<button class="button" type="submit">Submit Nomination</button>
+<% end %>
+</div>
+</div>
+</section>

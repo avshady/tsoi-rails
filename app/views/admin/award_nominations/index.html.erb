@@ -1,0 +1,93 @@
+<% content_for :title, "Award Nominations" %>
+
+<style>
+.an-table { width:100%; border-collapse:collapse; font-size:13px; }
+.an-table th { text-align:left; padding:10px 12px; font-size:10px; text-transform:uppercase; letter-spacing:0.12em; opacity:0.5; border-bottom:2px solid rgba(0,0,0,0.08); white-space:nowrap; }
+.an-table td { padding:12px; border-bottom:1px solid rgba(0,0,0,0.05); vertical-align:top; }
+.an-table tr:hover td { background:#fafafa; }
+.an-table a.row-link { color:#1A1A1A; font-weight:600; text-decoration:none; }
+.an-table a.row-link:hover { color:#821E25; }
+.an-badge { display:inline-block; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; padding:3px 8px; border-radius:100px; background:#f3f4f6; color:#6b7280; white-space:nowrap; }
+.an-badge.new { background:#fef3c7; color:#92400e; }
+.an-badge.reviewing { background:#e0f2fe; color:#075985; }
+.an-badge.shortlisted { background:#ede9fe; color:#5b21b6; }
+.an-badge.confirmed { background:#dcfce7; color:#166534; }
+.an-filters { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:1rem; }
+.an-filters select, .an-filters input { border:1px solid rgba(0,0,0,0.15); border-radius:4px; padding:7px 10px; font-size:12px; background:white; }
+.an-filters button, .an-btn { background:#821E25; color:white; border:none; border-radius:4px; padding:8px 14px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; cursor:pointer; text-decoration:none; }
+.an-pills { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1rem; }
+.an-pills a { font-size:11px; padding:5px 11px; border-radius:100px; border:1px solid rgba(0,0,0,0.12); color:rgba(0,0,0,0.6); text-decoration:none; background:white; }
+.an-pills a.on { background:#1A1A1A; color:white; border-color:#1A1A1A; }
+</style>
+
+<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.5rem; gap:1rem; flex-wrap:wrap;">
+  <div>
+    <h1 style="font-size:1.4rem; font-weight:700; margin:0 0 4px;">Award Nominations</h1>
+    <p style="font-size:13px; color:rgba(0,0,0,0.45); margin:0;"><%= AwardNomination.count %> total · <%= @nominations.size %> shown</p>
+  </div>
+  <%= link_to "Download CSV", admin_award_nominations_path(request.query_parameters.merge(format: :csv)), class: "an-btn" %>
+</div>
+
+<div class="an-pills">
+  <%= link_to "All (#{@status_counts.values.sum})", admin_award_nominations_path(request.query_parameters.except("status")), class: params[:status].blank? ? "on" : "" %>
+  <% AwardNomination::STATUSES.each do |s| %>
+    <%= link_to "#{s.humanize} (#{@status_counts[s].to_i})", admin_award_nominations_path(request.query_parameters.merge("status" => s)), class: params[:status] == s ? "on" : "" %>
+  <% end %>
+</div>
+
+<%= form_with url: admin_award_nominations_path, method: :get, local: true, class: "an-filters" do %>
+  <% if params[:status].present? %><input type="hidden" name="status" value="<%= params[:status] %>"><% end %>
+  <select name="type">
+    <option value="">Schools &amp; individuals</option>
+    <% AwardNomination::TYPES.each do |t| %><option value="<%= t %>" <%= "selected" if params[:type] == t %>><%= t %></option><% end %>
+  </select>
+  <select name="category">
+    <option value="">All categories</option>
+    <optgroup label="School categories">
+      <% AwardNomination::SCHOOL_CATEGORIES.each do |c| %><option value="<%= c %>" <%= "selected" if params[:category] == c %>><%= AwardNomination.numbered(c) %></option><% end %>
+    </optgroup>
+    <optgroup label="Individual categories">
+      <% AwardNomination::INDIVIDUAL_CATEGORIES.each do |c| %><option value="<%= c %>" <%= "selected" if params[:category] == c %>><%= AwardNomination.numbered(c) %></option><% end %>
+    </optgroup>
+  </select>
+  <input type="search" name="q" value="<%= params[:q] %>" placeholder="Search nominee, contact, city…">
+  <button type="submit">Filter</button>
+  <% if params[:type].present? || params[:category].present? || params[:q].present? %>
+    <%= link_to "Clear", admin_award_nominations_path(params[:status].present? ? { status: params[:status] } : {}), style: "font-size:12px; color:#821E25;" %>
+  <% end %>
+<% end %>
+
+<div style="background:white; border:1px solid rgba(0,0,0,0.08); overflow-x:auto;">
+  <% if @nominations.empty? %>
+    <div style="padding:4rem; text-align:center; color:rgba(0,0,0,0.35);">
+      <p style="font-size:2rem; margin:0 0 8px;">🏆</p>
+      <p style="font-size:13px; margin:0;">No nominations<%= " match these filters" if request.query_parameters.any? %> yet.</p>
+    </div>
+  <% else %>
+    <table class="an-table">
+      <thead>
+        <tr><th>Status</th><th>Nominee</th><th>Category</th><th>City</th><th>Contact</th><th>Evidence</th><th>Received</th></tr>
+      </thead>
+      <tbody>
+        <% @nominations.each do |n| %>
+          <tr>
+            <td><span class="an-badge <%= n.status %>"><%= n.status.humanize %></span></td>
+            <td>
+              <%= link_to n.nominee_name, admin_award_nomination_path(n), class: "row-link" %>
+              <div style="font-size:11px; color:rgba(0,0,0,0.45);"><%= n.nomination_type %><%= " · #{n.designation}" if n.designation.present? %><%= " · #{n.school_name}" if n.school_name.present? %></div>
+            </td>
+            <td style="font-size:12px;"><%= AwardNomination.numbered(n.category) %></td>
+            <td style="font-size:12px; color:rgba(0,0,0,0.6);"><%= [ n.city, n.state ].compact_blank.join(", ") %></td>
+            <td>
+              <div style="font-size:12px; font-weight:600;"><%= n.contact_name %></div>
+              <div><a href="mailto:<%= n.contact_email %>" style="color:#821E25; text-decoration:none; font-size:12px;"><%= n.contact_email %></a></div>
+              <div style="font-size:11px; color:rgba(0,0,0,0.45);"><%= n.contact_phone %></div>
+            </td>
+            <td style="font-size:12px;"><%= pluralize(n.evidence_urls.size, "link") %></td>
+            <td style="font-size:11px; color:rgba(0,0,0,0.4); white-space:nowrap;"><%= n.created_at.strftime("%-d %b %Y, %-l:%M %p") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
+</div>

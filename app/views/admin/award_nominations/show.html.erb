@@ -1,0 +1,94 @@
+<% content_for :title, "Nomination — #{@nomination.nominee_name}" %>
+
+<style>
+.an-card { background:white; border:1px solid rgba(0,0,0,0.08); padding:1.5rem; margin-bottom:1.25rem; }
+.an-card h2 { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:rgba(0,0,0,0.45); margin:0 0 1rem; }
+.an-dl { display:grid; grid-template-columns:180px 1fr; gap:10px 16px; margin:0; font-size:13px; }
+.an-dl dt { color:rgba(0,0,0,0.45); }
+.an-dl dd { margin:0; word-break:break-word; }
+.an-text { white-space:pre-wrap; font-size:14px; line-height:1.65; margin:0; }
+.an-links { margin:0; padding-left:18px; font-size:13px; line-height:1.9; }
+.an-links a { color:#821E25; word-break:break-all; }
+.an-form label { display:block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:rgba(0,0,0,0.45); margin:0 0 6px; }
+.an-form select, .an-form textarea { width:100%; box-sizing:border-box; border:1px solid rgba(0,0,0,0.15); border-radius:4px; padding:9px 11px; font:inherit; font-size:13px; margin-bottom:1rem; }
+.an-btn { background:#821E25; color:white; border:none; border-radius:4px; padding:10px 18px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; cursor:pointer; }
+.del-btn { background:none; border:1px solid rgba(0,0,0,0.15); color:rgba(0,0,0,0.45); border-radius:4px; padding:8px 14px; font-size:11px; cursor:pointer; }
+.del-btn:hover { background:#fee2e2; border-color:#fca5a5; color:#dc2626; }
+</style>
+
+<p style="margin:0 0 1rem;"><%= link_to "← All nominations", admin_award_nominations_path, style: "font-size:12px; font-weight:700; color:#821E25; text-decoration:none;" %></p>
+
+<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:1.5rem; flex-wrap:wrap;">
+  <div>
+    <h1 style="font-size:1.5rem; font-weight:700; margin:0 0 4px;"><%= @nomination.nominee_name %></h1>
+    <p style="font-size:13px; color:rgba(0,0,0,0.55); margin:0;"><%= @nomination.nomination_type %> nomination · <strong><%= AwardNomination.numbered(@nomination.category) %></strong></p>
+    <p style="font-size:12px; color:rgba(0,0,0,0.4); margin:4px 0 0;">Received <%= @nomination.created_at.strftime("%-d %B %Y, %-l:%M %p") %></p>
+  </div>
+</div>
+
+<div style="display:grid; grid-template-columns:minmax(0, 2fr) minmax(260px, 1fr); gap:1.25rem; align-items:start;">
+  <div>
+    <div class="an-card">
+      <h2>Nominee</h2>
+      <dl class="an-dl">
+        <dt>Name</dt><dd><%= @nomination.nominee_name %></dd>
+        <% if @nomination.designation.present? %><dt>Designation</dt><dd><%= @nomination.designation %></dd><% end %>
+        <% if @nomination.school_name.present? %><dt>School / organisation</dt><dd><%= @nomination.school_name %></dd><% end %>
+        <dt>Location</dt><dd><%= [ @nomination.city, @nomination.state ].compact_blank.join(", ") %></dd>
+        <% if @nomination.website.present? %>
+          <dt>Website</dt>
+          <dd><% if (site = @nomination.website_url) %><a href="<%= site %>" target="_blank" rel="noopener noreferrer" style="color:#821E25;"><%= site %></a><% else %><%= @nomination.website %><% end %></dd>
+        <% end %>
+      </dl>
+    </div>
+
+    <div class="an-card">
+      <h2>Why this nomination</h2>
+      <p class="an-text"><%= @nomination.achievement %></p>
+    </div>
+
+    <div class="an-card">
+      <h2>Photographs &amp; evidence (<%= @nomination.evidence_urls.size %>)</h2>
+      <ol class="an-links">
+        <% @nomination.evidence_urls.each do |url| %>
+          <%# evidence_urls are validated as http(s) links when the nomination is saved %>
+          <li><a href="<%= url %>" target="_blank" rel="noopener noreferrer"><%= url %></a></li>
+        <% end %>
+      </ol>
+      <% if @nomination.evidence_notes.present? %>
+        <p style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:rgba(0,0,0,0.45); margin:1.25rem 0 6px;">What the links show</p>
+        <p class="an-text" style="font-size:13px;"><%= @nomination.evidence_notes %></p>
+      <% end %>
+      <p style="font-size:11px; color:rgba(0,0,0,0.4); margin:1rem 0 0;">Links were submitted by the nominator and open on external sites.</p>
+    </div>
+  </div>
+
+  <div>
+    <div class="an-card">
+      <h2>Review</h2>
+      <% if @nomination.errors.any? %>
+        <p style="color:#b91c1c; font-size:12px;"><%= @nomination.errors.full_messages.to_sentence %></p>
+      <% end %>
+      <%= form_with model: @nomination, url: admin_award_nomination_path(@nomination), method: :patch, local: true, class: "an-form" do |f| %>
+        <label for="award_nomination_status">Status</label>
+        <%= f.select :status, AwardNomination::STATUSES.map { |s| [ s.humanize, s ] } %>
+        <label for="award_nomination_admin_notes">Internal notes</label>
+        <%= f.text_area :admin_notes, rows: 6, placeholder: "Jury comments, follow-up calls, payment status…" %>
+        <button type="submit" class="an-btn">Save</button>
+      <% end %>
+    </div>
+
+    <div class="an-card">
+      <h2>Submitted by</h2>
+      <dl class="an-dl" style="grid-template-columns:90px 1fr;">
+        <dt>Name</dt><dd><%= @nomination.contact_name %></dd>
+        <% if @nomination.contact_role.present? %><dt>Relationship</dt><dd><%= @nomination.contact_role %></dd><% end %>
+        <dt>Email</dt><dd><a href="mailto:<%= @nomination.contact_email %>" style="color:#821E25;"><%= @nomination.contact_email %></a></dd>
+        <dt>Phone</dt><dd><a href="tel:<%= @nomination.contact_phone.gsub(/[^\d+]/, "") %>" style="color:#821E25;"><%= @nomination.contact_phone %></a></dd>
+        <% if @nomination.attribution.present? %><dt>Source</dt><dd style="font-size:11px; color:rgba(0,0,0,0.5);"><%= @nomination.attribution %></dd><% end %>
+      </dl>
+    </div>
+
+    <%= button_to "Delete nomination", admin_award_nomination_path(@nomination), method: :delete, form: { onsubmit: "return confirm('Delete this nomination? This can\\'t be undone.')" }, class: "del-btn" %>
+  </div>
+</div>

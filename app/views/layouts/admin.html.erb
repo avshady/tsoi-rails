@@ -28,6 +28,8 @@
         <%= link_to "Content & Images", admin_content_path,    class: request.path.start_with?("/admin/content")    ? "active" : "" %>
         <%= link_to "Blog Posts",       admin_posts_path,      class: request.path.start_with?("/admin/posts")      ? "active" : "" %>
         <%= link_to "Inquiries",        admin_inquiries_path,  class: request.path.start_with?("/admin/inquiries")  ? "active" : "" %>
+        <% new_nominations = AwardNomination.where(status: "new").count %>
+        <%= link_to admin_award_nominations_path, class: request.path.start_with?("/admin/award_nominations") ? "active" : "" do %>Award Nominations<% if new_nominations > 0 %> <span style="background:#821E25; color:white; border-radius:100px; padding:1px 7px; font-size:10px; letter-spacing:0;"><%= new_nominations %></span><% end %><% end %>
       </div>
       <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:8px;">
         <%= link_to "← View Site", root_path, style:"color:rgba(255,255,255,0.35);" %>

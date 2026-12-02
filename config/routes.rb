@@ -26,6 +26,7 @@ Rails.application.routes.draw do
   get "/blog/:slug",  to: "posts#show",  as: :blog_post
 
   post "/summit/notify",           to: "pages#summit_notify"
+  post "/summit/awards/nominate",  to: "award_nominations#create", as: :summit_award_nominations
 
   # Summit CMS — server-side auth + database persistence
   get  "/summit/cms/data", to: "summit_cms#data"
@@ -83,5 +84,6 @@ Rails.application.routes.draw do
 
     # Inquiries
     resources :inquiries, only: [ :index, :destroy ]
+    resources :award_nominations, only: [ :index, :show, :update, :destroy ]
   end
 end

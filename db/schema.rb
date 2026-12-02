@@ -10,7 +10,32 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_21_000002) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_000001) do
+  create_table "award_nominations", charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
+    t.text "achievement", null: false
+    t.text "admin_notes"
+    t.text "attribution"
+    t.string "category", null: false
+    t.string "city", null: false
+    t.string "contact_email", null: false
+    t.string "contact_name", null: false
+    t.string "contact_phone", null: false
+    t.string "contact_role"
+    t.datetime "created_at", null: false
+    t.string "designation"
+    t.text "evidence_links", null: false
+    t.text "evidence_notes"
+    t.string "nomination_type", null: false
+    t.string "nominee_name", null: false
+    t.string "school_name"
+    t.string "state"
+    t.string "status", default: "new", null: false
+    t.datetime "updated_at", null: false
+    t.string "website"
+    t.index ["category"], name: "index_award_nominations_on_category"
+    t.index ["status"], name: "index_award_nominations_on_status"
+  end
+
   create_table "inquiries", charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email"
