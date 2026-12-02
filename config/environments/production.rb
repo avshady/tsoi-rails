@@ -60,6 +60,9 @@ Rails.application.configure do
   config.action_mailer.raise_delivery_errors = true
   config.action_mailer.default_url_options = { host: "theschoolsofindia.org", protocol: "https" }
 
+  # Award nomination evidence files. STORAGE_ROOT should point at a Railway volume.
+  config.active_storage.service = :local
+
   # Do not dump schema after migrations.
   config.active_record.dump_schema_after_migration = false
 

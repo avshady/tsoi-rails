@@ -15,6 +15,9 @@
   <tr>
     <td style="<%= label %>">Evidence</td>
     <td style="<%= value %>">
+      <% @nomination.evidence_files.each do |file| %>
+        <div style="word-break:break-all;"><%= file.filename %> <span style="color:#625d6b;">(<%= number_to_human_size(file.byte_size) %>)</span></div>
+      <% end %>
       <% @nomination.evidence_urls.each do |url| %>
         <div style="word-break:break-all;"><a href="<%= url %>" style="color:#7c3aed;"><%= url %></a></div>
       <% end %>
@@ -24,7 +27,7 @@
 
 <p style="margin:0 0 8px; font-size:16px; font-weight:700;">What happens next</p>
 <ol style="margin:0 0 20px; padding-left:20px;">
-  <li style="margin-bottom:6px;">Our team reviews every nomination and the evidence shared. Please keep the links viewable by anyone with the link.</li>
+  <li style="margin-bottom:6px;">Our team reviews every nomination and the evidence shared. If you shared links, please keep them viewable by anyone with the link.</li>
   <li style="margin-bottom:6px;">We'll contact you at <%= @nomination.contact_email %> or <%= @nomination.contact_phone %> about the next steps.</li>
   <li>Participation is ₹25,000 + GST per recognition, with Summit entry included. Exact inclusions are confirmed with you before booking.</li>
 </ol>

@@ -37,6 +37,23 @@
 .awards-errors ul { margin:0; padding-left:20px; font-size:14px; }
 .awards-honeypot { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
 .awards-form.is-school .awards-individual-only { display:none; }
+.awards-upload { display:grid; gap:8px; }
+.awards-upload-label { font-size:12px; color:#4a4056; }
+.awards-upload-reattach { color:var(--pink); }
+.awards-dropzone { position:relative; display:flex; flex-wrap:wrap; align-items:baseline; justify-content:center; gap:4px 8px; padding:26px 20px; border:1.5px dashed #bfb4cc; border-radius:6px; background:#faf8fd; text-align:center; cursor:pointer; transition:border-color .15s, background .15s; }
+.awards-dropzone:hover, .awards-dropzone.is-dragging { border-color:var(--accent); background:#f3edfd; }
+.awards-dropzone:focus-within { outline:3px solid var(--cyan); outline-offset:5px; }
+.awards-dropzone input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; padding:0; border:0; }
+.awards-dropzone strong { font-size:15px; color:var(--accent); }
+.awards-dropzone span { font-size:15px; color:var(--ink); }
+.awards-dropzone small { flex-basis:100%; font-size:12px; color:var(--muted); }
+.awards-filelist { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.awards-filelist:empty { display:none; }
+.awards-filelist li { display:flex; align-items:center; gap:12px; padding:9px 12px; border:1px solid var(--line); border-radius:4px; font-size:14px; background:#fff; }
+.awards-filelist li span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.awards-filelist li small { color:var(--muted); font-size:12px; white-space:nowrap; }
+.awards-filelist li button { border:0; background:none; padding:2px 4px; font:inherit; font-size:12px; color:var(--pink); cursor:pointer; text-decoration:underline; }
+.awards-upload-error { margin:0; font-size:13px; color:#b00020; }
 
 @media (max-width: 1000px) {
   .awards-categories { grid-template-columns:1fr; }

@@ -83,7 +83,7 @@
               <div><a href="mailto:<%= n.contact_email %>" style="color:#821E25; text-decoration:none; font-size:12px;"><%= n.contact_email %></a></div>
               <div style="font-size:11px; color:rgba(0,0,0,0.45);"><%= n.contact_phone %></div>
             </td>
-            <td style="font-size:12px;"><%= pluralize(n.evidence_urls.size, "link") %></td>
+            <td style="font-size:12px;"><%= [ (pluralize(n.evidence_files.size, "file") if n.evidence_files.attached?), (pluralize(n.evidence_urls.size, "link") if n.evidence_urls.any?) ].compact.join(" · ").presence || "—" %></td>
             <td style="font-size:11px; color:rgba(0,0,0,0.4); white-space:nowrap;"><%= n.created_at.strftime("%-d %b %Y, %-l:%M %p") %></td>
           </tr>
         <% end %>

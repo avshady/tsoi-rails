@@ -5,7 +5,7 @@ require "rails"
 require "active_model/railtie"
 require "active_job/railtie"
 require "active_record/railtie"
-# require "active_storage/engine"
+require "active_storage/engine"
 require "action_controller/railtie"
 require "action_mailer/railtie"
 # require "action_mailbox/engine"
@@ -38,5 +38,12 @@ module TsoiRails
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    # Active Storage only holds award nomination evidence. Files are private:
+    # no public /rails/active_storage URLs; the admin streams them behind its login.
+    # No analysis or previews, so uploads never depend on a background job worker.
+    config.active_storage.draw_routes = false
+    config.active_storage.analyzers = []
+    config.active_storage.previewers = []
   end
 end

@@ -10,12 +10,15 @@ Category:   <%= AwardNomination.numbered(@nomination.category) %>
 Nominee:    <%= @nomination.nominee_name %><%= ", #{@nomination.designation}" if @nomination.designation.present? %><%= " · #{@nomination.school_name}" if @nomination.school_name.present? %>
 Location:   <%= [ @nomination.city, @nomination.state ].compact_blank.join(", ") %>
 Evidence:
+<% @nomination.evidence_files.each do |file| %>
+  <%= file.filename %> (<%= number_to_human_size(file.byte_size) %>)
+<% end %>
 <% @nomination.evidence_urls.each do |url| %>
   <%= url %>
 <% end %>
 
 WHAT HAPPENS NEXT
-1. Our team reviews every nomination and the evidence shared. Please keep the links viewable by anyone with the link.
+1. Our team reviews every nomination and the evidence shared. If you shared links, please keep them viewable by anyone with the link.
 2. We'll contact you at <%= @nomination.contact_email %> or <%= @nomination.contact_phone %> about the next steps.
 3. Participation is ₹25,000 + GST per recognition, with Summit entry included. Exact inclusions are confirmed with you before booking.
 

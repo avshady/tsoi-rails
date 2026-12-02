@@ -2,10 +2,10 @@ module Admin
   class AwardNominationsController < BaseController
     layout "admin"
 
-    before_action :set_nomination, only: [ :show, :update, :destroy, :resend_confirmation ]
+    before_action :set_nomination, only: [ :show, :update, :destroy, :resend_confirmation, :file ]
 
     def index
-      @nominations = AwardNomination.recent
+      @nominations = AwardNomination.recent.with_attached_evidence_files
       @nominations = @nominations.where(status: params[:status])                   if AwardNomination::STATUSES.include?(params[:status])
       @nominations = @nominations.where(nomination_type: params[:type])            if AwardNomination::TYPES.include?(params[:type])
       @nominations = @nominations.where(category: params[:category])               if params[:category].present?
@@ -24,6 +24,18 @@ module Admin
     end
 
     def show; end
+
+    # Uploaded evidence is private: streamed only to signed-in admins.
+    def file
+      attachment = @nomination.evidence_files.find(params[:file_id])
+      image = AwardNomination.inline_image?(attachment)
+      inline = image || attachment.content_type == "application/pdf"
+      # Lock image responses down; Chrome refuses to show PDFs under a sandbox policy, so they keep the app default.
+      response.headers["Content-Security-Policy"] = "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox" if image
+      response.headers["Cache-Control"] = "private, max-age=3600"
+      send_data attachment.download, filename: attachment.filename.to_s, type: attachment.content_type,
+                                      disposition: inline ? "inline" : "attachment"
+    end
 
     def update
       if @nomination.update(params.require(:award_nomination).permit(:status, :admin_notes))
@@ -54,12 +66,16 @@ module Admin
     end
 
     CSV_COLUMNS = %w[id created_at status nomination_type category nominee_name designation school_name city state website
-                     contact_name contact_role contact_email contact_phone achievement evidence_links evidence_notes admin_notes attribution].freeze
+                     contact_name contact_role contact_email contact_phone achievement evidence_files evidence_links evidence_notes admin_notes attribution].freeze
+
+    def file_urls(nomination)
+      nomination.evidence_files.map { |f| file_admin_award_nomination_url(nomination, file_id: f.id) }.join("\n")
+    end
 
     def to_csv(records)
       rows = [ CSV_COLUMNS ] + records.map do |n|
         CSV_COLUMNS.map do |col|
-          value = n.public_send(col).to_s
+          value = col == "evidence_files" ? file_urls(n) : n.public_send(col).to_s
           # keep spreadsheet apps from treating submitted text as a formula
           value.start_with?("=", "+", "-", "@") ? "'#{value}" : value
         end

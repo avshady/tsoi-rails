@@ -1,6 +1,6 @@
 # A school or individual nominated for a TSOI Summit Awards & Recognition
-# category. Evidence (photos, videos, documents) is shared as links rather than
-# uploads, so nothing is stored on our servers.
+# category. Evidence is uploaded as photos and PDFs (Active Storage, private to
+# the admin), with optional links for videos or anything too large to upload.
 class AwardNomination < ApplicationRecord
   SCHOOL_CATEGORIES = [
     "Excellence in Holistic Education",
@@ -41,6 +41,14 @@ class AwardNomination < ApplicationRecord
   TYPES    = %w[School Individual].freeze
   STATUSES = %w[new reviewing shortlisted confirmed not_selected].freeze
   MAX_LINKS = 10
+  MAX_FILES = 10
+  MAX_FILE_SIZE = 10.megabytes
+  # Checked against the type Active Storage detects from the file's contents, not its name.
+  FILE_TYPES = %w[image/jpeg image/png image/webp image/heic image/heif application/pdf].freeze
+  # Browsers can show these inline; HEIC and anything else downloads.
+  INLINE_IMAGE_TYPES = %w[image/jpeg image/png image/webp].freeze
+
+  has_many_attached :evidence_files, dependent: :purge
 
   validates :nomination_type, inclusion: { in: TYPES }
   validates :category, :nominee_name, :city, :contact_name, :contact_email, :contact_phone, :achievement, presence: true
@@ -55,6 +63,7 @@ class AwardNomination < ApplicationRecord
   validates :consent, acceptance: { allow_nil: false, message: "box needs to be ticked" }, on: :create
   validate :category_matches_type
   validate :evidence_links_are_urls
+  validate :evidence_files_are_acceptable
 
   before_validation :normalise_evidence_links
 
@@ -63,7 +72,7 @@ class AwardNomination < ApplicationRecord
   # Field names as visitors see them on the form, for error messages.
   FIELD_NAMES = {
     "nomination_type" => "Nomination type", "nominee_name" => "Nominee name", "school_name" => "Nominee's school",
-    "achievement" => "Why this nomination", "evidence_links" => "Evidence links", "evidence_notes" => "What the links show",
+    "achievement" => "Why this nomination", "evidence_links" => "Evidence links", "evidence_files" => "Photographs and documents", "evidence_notes" => "What the links show",
     "contact_name" => "Your name", "contact_email" => "Your email", "contact_phone" => "Your phone",
     "contact_role" => "Your relationship to the nominee", "consent" => "The confirmation"
   }.freeze
@@ -87,6 +96,10 @@ class AwardNomination < ApplicationRecord
     website if website.present? && web_url?(website.strip)
   end
 
+  def self.inline_image?(file)
+    INLINE_IMAGE_TYPES.include?(file.content_type)
+  end
+
   def evidence_urls
     evidence_links.to_s.split("\n").map(&:strip).reject(&:blank?)
   end
@@ -106,12 +119,27 @@ class AwardNomination < ApplicationRecord
 
   def evidence_links_are_urls
     urls = evidence_urls
-    if urls.empty?
-      errors.add(:evidence_links, "need at least one link to photos or evidence")
-    elsif urls.size > MAX_LINKS
+    if urls.size > MAX_LINKS
       errors.add(:evidence_links, "can have at most #{MAX_LINKS} links")
     elsif (bad = urls.find { |u| !web_url?(u) })
       errors.add(:evidence_links, "must be full web links starting with https:// (check “#{bad.truncate(60)}”)")
+    end
+  end
+
+  def evidence_files_are_acceptable
+    files = evidence_files.to_a
+    if files.empty?
+      errors.add(:evidence_files, "need at least one photograph or document") if new_record?
+      return
+    end
+    errors.add(:evidence_files, "can be at most #{MAX_FILES} files") if files.size > MAX_FILES
+    files.each do |file|
+      name = file.filename.to_s.truncate(60)
+      if FILE_TYPES.exclude?(file.content_type)
+        errors.add(:evidence_files, "must be photos (JPG, PNG, WebP, HEIC) or PDFs: “#{name}” isn't one")
+      elsif file.byte_size > MAX_FILE_SIZE
+        errors.add(:evidence_files, "must be #{MAX_FILE_SIZE / 1.megabyte} MB or smaller each: “#{name}” is #{(file.byte_size.to_f / 1.megabyte).round(1)} MB")
+      end
     end
   end
 

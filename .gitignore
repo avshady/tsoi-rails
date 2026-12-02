@@ -38,3 +38,7 @@
 
 # Private local restore archives and database dumps.
 /backups/
+
+# Uploaded files (award nomination evidence). On Railway these live on a volume.
+/storage/*
+!/storage/.keep

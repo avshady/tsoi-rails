@@ -1,0 +1,9 @@
+# Award nomination evidence (photos, PDFs) is stored on disk. In production
+# STORAGE_ROOT points at a Railway volume so files survive redeploys.
+local:
+  service: Disk
+  root: <%= ENV.fetch("STORAGE_ROOT") { Rails.root.join("storage") } %>
+
+test:
+  service: Disk
+  root: <%= Rails.root.join("tmp/storage") %>
