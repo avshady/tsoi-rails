@@ -27,7 +27,8 @@
         <div style="padding:8px 20px 4px; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.15em; color:rgba(255,255,255,0.25);">CMS</div>
         <%= link_to "Content & Images", admin_content_path,    class: request.path.start_with?("/admin/content")    ? "active" : "" %>
         <%= link_to "Blog Posts",       admin_posts_path,      class: request.path.start_with?("/admin/posts")      ? "active" : "" %>
-        <%= link_to "Inquiries",        admin_inquiries_path,  class: request.path.start_with?("/admin/inquiries")  ? "active" : "" %>
+        <% due_follow_ups = Inquiry.follow_up_due.count %>
+        <%= link_to admin_inquiries_path, class: request.path.start_with?("/admin/inquiries") ? "active" : "", title: (due_follow_ups > 0 ? "#{due_follow_ups} follow-up#{'s' if due_follow_ups != 1} due" : nil) do %>Inquiries<% if due_follow_ups > 0 %> <span style="background:#b91c1c; color:white; border-radius:100px; padding:1px 7px; font-size:10px; letter-spacing:0;"><%= due_follow_ups %></span><% end %><% end %>
         <% new_nominations = AwardNomination.where(status: "new").count %>
         <%= link_to admin_award_nominations_path, class: request.path.start_with?("/admin/award_nominations") ? "active" : "" do %>Award Nominations<% if new_nominations > 0 %> <span style="background:#821E25; color:white; border-radius:100px; padding:1px 7px; font-size:10px; letter-spacing:0;"><%= new_nominations %></span><% end %><% end %>
       </div>

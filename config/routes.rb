@@ -83,7 +83,9 @@ Rails.application.routes.draw do
     post "content/service/:slug/text",  to: "content#update_service_text",  as: :content_service_text
 
     # Inquiries
-    resources :inquiries, only: [ :index, :destroy ]
+    resources :inquiries, only: [ :index, :show, :update, :destroy ] do
+      resources :calls, controller: "inquiry_calls", only: [ :create, :destroy ]
+    end
     resources :award_nominations, only: [ :index, :show, :update, :destroy ] do
       post :resend_confirmation, on: :member
       get "files/:file_id", action: :file, on: :member, as: :file

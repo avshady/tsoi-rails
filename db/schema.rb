@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_112552) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_000002) do
   create_table "active_storage_attachments", charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -68,13 +68,31 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_112552) do
   create_table "inquiries", charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email"
+    t.datetime "last_contacted_at"
     t.text "message"
     t.string "name"
+    t.date "next_follow_up_on"
     t.string "phone"
     t.string "school_name"
     t.string "service"
+    t.string "stage"
     t.string "status"
     t.datetime "updated_at", null: false
+    t.index ["next_follow_up_on"], name: "index_inquiries_on_next_follow_up_on"
+  end
+
+  create_table "inquiry_calls", charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
+    t.string "channel", null: false
+    t.datetime "contacted_at", null: false
+    t.datetime "created_at", null: false
+    t.bigint "inquiry_id", null: false
+    t.string "logged_by"
+    t.date "next_follow_up_on"
+    t.text "notes"
+    t.string "outcome", null: false
+    t.string "response"
+    t.datetime "updated_at", null: false
+    t.index ["inquiry_id"], name: "index_inquiry_calls_on_inquiry_id"
   end
 
   create_table "posts", charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
@@ -172,4 +190,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_112552) do
   end
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "inquiry_calls", "inquiries", on_delete: :cascade
 end

@@ -1,31 +1,61 @@
 <% content_for :title, "Inquiries" %>
 
+<%= render "admin/inquiries/styles" %>
 <style>
 .inq-table { width:100%; border-collapse:collapse; font-size:13px; }
 .inq-table th { text-align:left; padding:10px 12px; font-size:10px; text-transform:uppercase; letter-spacing:0.12em; opacity:0.5; border-bottom:2px solid rgba(0,0,0,0.08); white-space:nowrap; }
 .inq-table td { padding:12px; border-bottom:1px solid rgba(0,0,0,0.05); vertical-align:top; }
 .inq-table tr:hover td { background:#fafafa; }
+.inq-table a.row-link { color:#1A1A1A; font-weight:600; text-decoration:none; }
+.inq-table a.row-link:hover { color:#821E25; }
 .inq-badge { display:inline-block; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; padding:3px 8px; border-radius:100px; }
 .inq-badge.new  { background:#fef3c7; color:#92400e; }
 .inq-badge.seen { background:#f3f4f6; color:#6b7280; }
-.inq-msg { font-size:12px; color:rgba(0,0,0,0.55); max-width:320px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.inq-msg { font-size:12px; color:rgba(0,0,0,0.55); max-width:280px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:0; }
 .del-btn { background:none; border:1px solid rgba(0,0,0,0.15); color:rgba(0,0,0,0.4); border-radius:4px; padding:5px 10px; font-size:11px; cursor:pointer; }
 .del-btn:hover { background:#fee2e2; border-color:#fca5a5; color:#dc2626; }
+.inq-pills { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1rem; }
+.inq-pills a { font-size:11px; padding:5px 11px; border-radius:100px; border:1px solid rgba(0,0,0,0.12); color:rgba(0,0,0,0.6); text-decoration:none; background:white; }
+.inq-pills a.on { background:#1A1A1A; color:white; border-color:#1A1A1A; }
+.inq-pills a.due { border-color:#fca5a5; color:#b91c1c; }
+.inq-pills a.due.on { background:#b91c1c; color:white; border-color:#b91c1c; }
+.inq-search { display:flex; gap:8px; margin-bottom:1rem; }
+.inq-search input { border:1px solid rgba(0,0,0,0.15); border-radius:4px; padding:7px 10px; font-size:12px; min-width:240px; }
+.inq-search button { background:#821E25; color:white; border:none; border-radius:4px; padding:8px 14px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; cursor:pointer; }
+.inq-when { font-size:11px; color:rgba(0,0,0,0.5); white-space:nowrap; }
+.inq-when.due { color:#b91c1c; font-weight:700; }
 </style>
 
-<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:2rem;">
+<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.5rem; gap:1rem; flex-wrap:wrap;">
   <div>
     <h1 style="font-size:1.4rem; font-weight:700; margin:0 0 4px;">Form Inquiries</h1>
-    <p style="font-size:13px; color:rgba(0,0,0,0.45); margin:0;"><%= @inquiries.count %> total submissions</p>
+    <p style="font-size:13px; color:rgba(0,0,0,0.45); margin:0;"><%= Inquiry.count %> total · <%= @inquiries.size %> shown. Open an inquiry to log a call and their response.</p>
   </div>
   <%= link_to "← Back to CMS", admin_content_path, style:"font-size:12px; font-weight:700; color:#821E25; text-decoration:none;" %>
 </div>
 
-<div style="background:white; border:1px solid rgba(0,0,0,0.08);">
+<div class="inq-pills">
+  <% q = params[:q].presence %>
+  <%= link_to "All (#{@stage_counts.values.sum})", admin_inquiries_path(q: q), class: params[:stage].blank? && params[:view].blank? ? "on" : "" %>
+  <%= link_to "Follow-ups due (#{@due_count})", admin_inquiries_path(view: "due", q: q), class: "due #{'on' if params[:view] == 'due'}" %>
+  <%= link_to "Not contacted (#{@stage_counts[nil].to_i + @stage_counts[''].to_i})", admin_inquiries_path(stage: "none", q: q), class: params[:stage] == "none" ? "on" : "" %>
+  <% Inquiry::STAGES.each do |s| %>
+    <%= link_to "#{s} (#{@stage_counts[s].to_i})", admin_inquiries_path(stage: s, q: q), class: params[:stage] == s ? "on" : "" %>
+  <% end %>
+</div>
+
+<%= form_with url: admin_inquiries_path, method: :get, local: true, class: "inq-search" do %>
+  <% if params[:stage].present? %><input type="hidden" name="stage" value="<%= params[:stage] %>"><% end %>
+  <% if params[:view].present? %><input type="hidden" name="view" value="<%= params[:view] %>"><% end %>
+  <input type="search" name="q" value="<%= params[:q] %>" placeholder="Search name, email, phone, school…">
+  <button type="submit">Search</button>
+<% end %>
+
+<div style="background:white; border:1px solid rgba(0,0,0,0.08); overflow-x:auto;">
   <% if @inquiries.empty? %>
     <div style="padding:4rem; text-align:center; color:rgba(0,0,0,0.35);">
       <p style="font-size:2rem; margin:0 0 8px;">📭</p>
-      <p style="font-size:13px; margin:0;">No inquiries yet.</p>
+      <p style="font-size:13px; margin:0;"><%= request.query_parameters.any? ? "No inquiries match." : "No inquiries yet." %></p>
     </div>
   <% else %>
     <table class="inq-table">
@@ -33,33 +63,38 @@
         <tr>
           <th>Status</th>
           <th>Name</th>
+          <th>Stage</th>
+          <th>Next follow-up</th>
+          <th>Last contact</th>
           <th>Contact</th>
-          <th>School</th>
           <th>Service</th>
           <th>Message</th>
-          <th>Date</th>
+          <th>Received</th>
           <th></th>
         </tr>
       </thead>
       <tbody>
         <% @inquiries.each do |inq| %>
           <tr>
-            <td>
-              <span class="inq-badge <%= inq.status %>"><%= inq.status %></span>
+            <td><span class="inq-badge <%= inq.status %>"><%= inq.status %></span></td>
+            <td style="white-space:nowrap;">
+              <%= link_to inq.name, admin_inquiry_path(inq), class: "row-link" %>
+              <div style="font-size:11px; color:rgba(0,0,0,0.45);"><%= inq.school_name.presence || "—" %></div>
             </td>
-            <td style="font-weight:600; white-space:nowrap;"><%= inq.name %></td>
+            <td><span class="inq-stage <%= inq.stage.to_s.parameterize.presence || (inq.last_contacted_at ? 'contacted' : 'none') %>"><%= inq.stage_label %></span></td>
+            <td class="inq-when <%= 'due' if inq.follow_up_due? %>"><%= inq.next_follow_up_on ? inq.next_follow_up_on.strftime("%-d %b %Y") : "—" %></td>
+            <td class="inq-when"><%= inq.last_contacted_at ? inq.last_contacted_at.strftime("%-d %b, %-l:%M %p") : "—" %></td>
             <td>
               <div><a href="mailto:<%= inq.email %>" style="color:#821E25; text-decoration:none; font-size:12px;"><%= inq.email %></a></div>
               <div style="font-size:11px; color:rgba(0,0,0,0.45);"><%= inq.phone.presence || "—" %></div>
             </td>
-            <td style="font-size:12px; color:rgba(0,0,0,0.6);"><%= inq.school_name.presence || "—" %></td>
             <td>
-              <span style="font-size:11px; font-weight:600; background:#f4f0e6; padding:3px 8px; border-radius:4px; white-space:nowrap;"><%= inq.service.humanize %></span>
+              <span style="font-size:11px; font-weight:600; background:#f4f0e6; padding:3px 8px; border-radius:4px; white-space:nowrap;"><%= inq.service.to_s.humanize %></span>
             </td>
             <td><p class="inq-msg"><%= inq.message.presence || "—" %></p></td>
-            <td style="font-size:11px; color:rgba(0,0,0,0.4); white-space:nowrap;"><%= inq.created_at.strftime("%-d %b %Y") %></td>
+            <td class="inq-when"><%= inq.created_at.strftime("%-d %b %Y") %></td>
             <td>
-              <%= button_to "Delete", admin_inquiry_path(inq), method: :delete, data: { confirm: "Delete this inquiry?" }, class: "del-btn", form: { style: "display:inline;" } %>
+              <%= button_to "Delete", admin_inquiry_path(inq), method: :delete, form: { style: "display:inline;", onsubmit: "return confirm('Delete this inquiry and its call log?')" }, class: "del-btn" %>
             </td>
           </tr>
         <% end %>
