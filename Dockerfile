@@ -69,6 +69,12 @@ USER 1000:1000
 COPY --chown=rails:rails --from=build "${BUNDLE_PATH}" "${BUNDLE_PATH}"
 COPY --chown=rails:rails --from=build /rails /rails
 
+# Thruster (the web server in front of Rails) stops reading a request after 30s by
+# default, which cut off award nomination uploads on slow connections. Allow 10 minutes
+# to receive a request and 5 to send a response (e.g. admin file downloads).
+ENV HTTP_READ_TIMEOUT="600" \
+    HTTP_WRITE_TIMEOUT="300"
+
 # Entrypoint prepares the database.
 ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 

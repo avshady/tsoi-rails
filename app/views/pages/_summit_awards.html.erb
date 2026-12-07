@@ -101,7 +101,7 @@
 <input type="file" name="award_nomination[evidence_files][]" id="award-evidence-files" multiple required aria-labelledby="awards-files-label"
        accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif,application/pdf">
 <strong>Choose files</strong> <span>or drag them here</span>
-<small>Photos (JPG, PNG, WebP, HEIC) or PDFs · up to <%= AwardNomination::MAX_FILES %> files · <%= AwardNomination::MAX_FILE_SIZE / 1.megabyte %> MB each</small>
+<small>Photos (JPG, PNG, WebP, HEIC) or PDFs · up to <%= AwardNomination::MAX_FILES %> files · <%= AwardNomination::MAX_FILE_SIZE / 1.megabyte %> MB each · large photos are resized automatically</small>
 </label>
 <ul class="awards-filelist" aria-live="polite"></ul>
 <p class="awards-upload-error" role="alert" hidden></p>

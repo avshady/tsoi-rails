@@ -3,13 +3,21 @@
 class AwardNominationsController < ApplicationController
   ATTRIBUTION_KEYS = %w[utm_source utm_medium utm_campaign utm_content utm_term fbclid li_fat_id].freeze
 
+  TOO_MANY = "Too many nominations from this connection. Please try again in a few minutes.".freeze
+
   rate_limit to: 5, within: 10.minutes, only: :create,
-             with: -> { redirect_to summit_path(anchor: "awards"), alert: "Too many nominations from this connection. Please try again in a few minutes." }
+             with: -> {
+               if request.xhr?
+                 render json: { error: TOO_MANY }, status: :too_many_requests
+               else
+                 redirect_to summit_path(anchor: "awards"), alert: TOO_MANY
+               end
+             }
 
   def create
     # Hidden field real visitors never see: a filled value means a bot.
     if params[:company_url].present?
-      redirect_to "/thank-you"
+      finish_at "/thank-you"
       return
     end
 
@@ -25,13 +33,24 @@ class AwardNominationsController < ApplicationController
                        "Our team will review it and be in touch."
       flash[:back_path]  = summit_path(anchor: "awards")
       flash[:back_label] = "Back to the Summit"
-      redirect_to "/thank-you"
+      finish_at "/thank-you"
     else
       render "pages/summit", layout: false, status: :unprocessable_entity
     end
   end
 
   private
+
+  # The form uploads in the background (to show progress), so tell the page where
+  # to go next rather than redirecting the background request; the flash is kept
+  # for that next page. Without JavaScript the form posts normally and redirects.
+  def finish_at(path)
+    if request.xhr?
+      render json: { location: path }
+    else
+      redirect_to path
+    end
+  end
 
   # Files are written to storage while the nomination is saved. If storage fails,
   # keep the visitor on the form with a clear message instead of an error page.
