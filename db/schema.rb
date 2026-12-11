@@ -40,27 +40,27 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_000002) do
   end
 
   create_table "award_nominations", charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
-    t.text "achievement", null: false
-    t.text "admin_notes"
-    t.text "attribution"
-    t.string "category", null: false
-    t.string "city", null: false
-    t.datetime "confirmation_sent_at"
-    t.string "contact_email", null: false
-    t.string "contact_name", null: false
-    t.string "contact_phone", null: false
-    t.string "contact_role"
-    t.datetime "created_at", null: false
-    t.string "designation"
-    t.text "evidence_links"
-    t.text "evidence_notes"
     t.string "nomination_type", null: false
+    t.string "category", null: false
     t.string "nominee_name", null: false
     t.string "school_name"
+    t.string "designation"
+    t.string "city", null: false
     t.string "state"
-    t.string "status", default: "new", null: false
-    t.datetime "updated_at", null: false
     t.string "website"
+    t.string "contact_name", null: false
+    t.string "contact_email", null: false
+    t.string "contact_phone", null: false
+    t.string "contact_role"
+    t.text "achievement", null: false
+    t.text "evidence_links"
+    t.text "evidence_notes"
+    t.text "attribution"
+    t.string "status", default: "new", null: false
+    t.text "admin_notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.datetime "confirmation_sent_at"
     t.index ["category"], name: "index_award_nominations_on_category"
     t.index ["status"], name: "index_award_nominations_on_status"
   end
@@ -68,50 +68,50 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_000002) do
   create_table "inquiries", charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email"
-    t.datetime "last_contacted_at"
     t.text "message"
     t.string "name"
-    t.date "next_follow_up_on"
     t.string "phone"
     t.string "school_name"
     t.string "service"
-    t.string "stage"
     t.string "status"
     t.datetime "updated_at", null: false
+    t.string "stage"
+    t.datetime "last_contacted_at"
+    t.date "next_follow_up_on"
     t.index ["next_follow_up_on"], name: "index_inquiries_on_next_follow_up_on"
   end
 
   create_table "inquiry_calls", charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
-    t.string "channel", null: false
-    t.datetime "contacted_at", null: false
-    t.datetime "created_at", null: false
     t.bigint "inquiry_id", null: false
-    t.string "logged_by"
-    t.date "next_follow_up_on"
-    t.text "notes"
+    t.datetime "contacted_at", null: false
+    t.string "channel", null: false
     t.string "outcome", null: false
     t.string "response"
+    t.text "notes"
+    t.date "next_follow_up_on"
+    t.string "logged_by"
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["inquiry_id"], name: "index_inquiry_calls_on_inquiry_id"
   end
 
   create_table "posts", charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
+    t.string "title", null: false
+    t.string "slug", null: false
     t.string "author"
-    t.text "body"
     t.string "category"
     t.string "cover_image"
-    t.string "cover_image_alt"
-    t.datetime "created_at", null: false
     t.text "excerpt"
-    t.text "json_ld"
-    t.text "meta_description"
-    t.string "meta_title"
-    t.datetime "publish_at"
+    t.text "body"
     t.boolean "published", default: false, null: false
     t.datetime "published_at"
-    t.string "slug", null: false
-    t.string "title", null: false
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "meta_title"
+    t.text "meta_description"
+    t.text "json_ld"
+    t.string "cover_image_alt"
+    t.datetime "publish_at"
     t.index ["published", "publish_at"], name: "index_posts_on_published_and_publish_at"
     t.index ["published", "published_at"], name: "index_posts_on_published_and_published_at"
     t.index ["slug"], name: "index_posts_on_slug", unique: true
@@ -188,6 +188,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_000002) do
     t.string "title"
     t.datetime "updated_at", null: false
   end
+
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "inquiry_calls", "inquiries", on_delete: :cascade
