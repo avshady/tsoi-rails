@@ -31,7 +31,10 @@
     <h1 style="font-size:1.4rem; font-weight:700; margin:0 0 4px;">Form Inquiries</h1>
     <p style="font-size:13px; color:rgba(0,0,0,0.45); margin:0;"><%= Inquiry.count %> total · <%= @inquiries.size %> shown. Open an inquiry to log a call and their response.</p>
   </div>
-  <%= link_to "← Back to CMS", admin_content_path, style:"font-size:12px; font-weight:700; color:#821E25; text-decoration:none;" %>
+  <div style="display:flex; align-items:center; gap:16px;">
+    <%= link_to "Download CSV", admin_inquiries_path(request.query_parameters.merge(format: :csv)), title: "Downloads the inquiries shown, with their call log", style: "background:#821E25; color:white; border-radius:4px; padding:8px 14px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; text-decoration:none;" %>
+    <%= link_to "← Back to CMS", admin_content_path, style:"font-size:12px; font-weight:700; color:#821E25; text-decoration:none;" %>
+  </div>
 </div>
 
 <div class="inq-pills">

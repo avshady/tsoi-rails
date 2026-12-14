@@ -1,5 +1,6 @@
 module Admin
   class AwardNominationsController < BaseController
+    include CsvExport
     layout "admin"
 
     before_action :set_nomination, only: [ :show, :update, :destroy, :resend_confirmation, :file ]
@@ -73,15 +74,10 @@ module Admin
     end
 
     def to_csv(records)
-      rows = [ CSV_COLUMNS ] + records.map do |n|
-        CSV_COLUMNS.map do |col|
-          value = col == "evidence_files" ? file_urls(n) : n.public_send(col).to_s
-          # keep spreadsheet apps from treating submitted text as a formula
-          value.start_with?("=", "+", "-", "@") ? "'#{value}" : value
-        end
+      rows = records.map do |n|
+        CSV_COLUMNS.map { |col| col == "evidence_files" ? file_urls(n) : n.public_send(col) }
       end
-      # UTF-8 BOM so Excel opens Indian names and ₹ correctly
-      "\uFEFF" + rows.map { |row| row.map { |v| %("#{v.gsub('"', '""')}") }.join(",") }.join("\r\n") + "\r\n"
+      csv_document(CSV_COLUMNS, rows)
     end
   end
 end

@@ -1,5 +1,6 @@
 module Admin
   class InquiriesController < BaseController
+    include CsvExport
     layout "admin"
 
     # The team works in India: show and enter call times in IST.
@@ -20,8 +21,15 @@ module Admin
         like = "%#{Inquiry.sanitize_sql_like(params[:q].strip)}%"
         @inquiries = @inquiries.where("name LIKE :q OR email LIKE :q OR phone LIKE :q OR school_name LIKE :q", q: like)
       end
-      # Mark all as read when viewed
-      Inquiry.where(status: "new").update_all(status: "seen")
+      respond_to do |format|
+        format.html do
+          # Mark all as read when viewed
+          Inquiry.where(status: "new").update_all(status: "seen")
+        end
+        format.csv do
+          send_data inquiries_csv(@inquiries.includes(:calls)), filename: "inquiries-#{Inquiry.today}.csv", type: "text/csv"
+        end
+      end
     end
 
     def show
@@ -49,6 +57,31 @@ module Admin
 
     def set_inquiry
       @inquiry = Inquiry.find(params[:id])
+    end
+
+    CSV_HEADER = [ "ID", "Received (IST)", "Name", "Email", "Phone", "School / organisation", "Service", "Message",
+                   "Stage", "Last contact (IST)", "Next follow-up", "Calls logged", "Latest call", "Latest notes", "Call log" ].freeze
+
+    def inquiries_csv(inquiries)
+      rows = inquiries.map do |inq|
+        calls = inq.calls.to_a # newest first
+        latest = calls.first
+        [
+          inq.id, inq.created_at.strftime("%Y-%m-%d %H:%M"), inq.name, inq.email, inq.phone, inq.school_name,
+          inq.service, inq.message, inq.stage_label, inq.last_contacted_at&.strftime("%Y-%m-%d %H:%M"),
+          inq.next_follow_up_on&.strftime("%Y-%m-%d"), calls.size,
+          (latest && [ latest.channel, latest.outcome, latest.response ].compact_blank.join(" · ")),
+          latest&.notes,
+          calls.map { |c| call_line(c) }.join("\n")
+        ]
+      end
+      csv_document(CSV_HEADER, rows)
+    end
+
+    def call_line(call)
+      parts = [ call.contacted_at.strftime("%-d %b %Y %-l:%M %p"), call.channel, call.outcome, call.response,
+                ("by #{call.logged_by}" if call.logged_by.present?), call.notes.to_s.squish.presence ]
+      parts.compact_blank.join(" · ")
     end
 
     def use_india_time(&)
