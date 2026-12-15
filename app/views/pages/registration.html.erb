@@ -154,20 +154,18 @@ label.invalid input,label.invalid select,label.invalid .phone-field{border-color
 .form-error{display:none;margin-top:12px;padding:10px 12px;border-radius:4px;background:var(--pink-tint);border:1px solid #efb6cc;color:#92254f;font-size:.85rem;font-weight:600}
 /* Ultra-Lead's form page cannot tell us its height, so size the iframe from its own width.
    The form's layout changes at 340px (one-line title), 420px (Phone+Email side by side) and
-   520px (both dropdowns side by side). Two heights per width: --tight fits the form as first
-   shown (no gap); --tall adds room for the worst case of empty required fields (about 26px per
-   error row; the narrowest tier also allows two-line messages). The iframe starts tight and
-   grows to --tall when the visitor first clicks or tabs into the form, because validation
-   errors can only appear after that. The iframe and the form page (Ultra-Lead CSS for form
-   2cd71a) are transparent, so any unused height is not visible. */
+   520px (both dropdowns side by side). Validation errors are shown as hover/focus popups
+   (absolutely positioned, set in the Ultra-Lead CSS for form 2cd71a), so they take no layout
+   space and the form keeps the same height before and after validation. The iframe and the
+   form page are transparent, so any slack is not visible. If that Ultra-Lead CSS is changed,
+   re-check these heights (measured: the form needs about 536px at 300px wide, 525 at 345,
+   520 at 380, 465 at 470, 415 at 530, 418 at 720; each value below adds a small margin). */
 #form-mount{container-type:inline-size}
-.form-iframe{--tight:545px;--tall:720px;width:100%;height:var(--tight);border:0;border-radius:4px;background:transparent;transition:height .15s ease-out}
-.form-iframe.is-open{height:var(--tall)}
-@container (min-width:340px){.form-iframe{--tight:515px;--tall:650px}}
-@container (min-width:420px){.form-iframe{--tight:470px;--tall:590px}}
-@container (min-width:520px){.form-iframe{--tight:425px;--tall:510px}}
-@container (min-width:721px){.form-iframe{--tight:440px;--tall:520px}}
-@media (prefers-reduced-motion:reduce){.form-iframe{transition:none}}
+.form-iframe{width:100%;height:550px;border:0;border-radius:4px;background:transparent}
+@container (min-width:340px){.form-iframe{height:535px}}
+@container (min-width:420px){.form-iframe{height:475px}}
+@container (min-width:520px){.form-iframe{height:430px}}
+@container (min-width:721px){.form-iframe{height:435px}}
 
 /* media strip */
 .media{padding:30px 0 34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -857,10 +855,6 @@ var TSOI_CONFIG = {
     var frame = document.createElement('iframe');
     frame.className = 'form-iframe'; frame.title = 'Register for The Schools of India Summit'; frame.loading = 'eager'; frame.src = src;
     mount.appendChild(frame);
-    /* Clicking or tabbing into the iframe moves focus from this page to it: make room for validation errors. */
-    window.addEventListener('blur', function () {
-      if (document.activeElement === frame) frame.classList.add('is-open');
-    });
     form = null;
     /* Ultra-Lead tells the parent page when the form is submitted. Only accept the message from
        Ultra-Lead's origin AND from this page's own iframe, then go to the thank-you page.
