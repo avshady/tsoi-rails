@@ -156,9 +156,10 @@ label.invalid input,label.invalid select,label.invalid .phone-field{border-color
    The form's layout changes at 340px (one-line title), 420px (Phone+Email side by side) and
    520px (both dropdowns side by side). Each height is the form's height plus room for the worst
    case of empty required fields (about 26px per error row: 5 rows, then 4, then 3; the narrowest
-   tier also allows for two-line error messages) so validation never causes an inner scrollbar. */
+   tier also allows for two-line error messages) so validation never causes an inner scrollbar. The iframe and the form's own page background
+   (set in Ultra-Lead's CSS for form 2cd71a) are transparent, so unused height is not visible. */
 #form-mount{container-type:inline-size}
-.form-iframe{width:100%;height:720px;border:0;border-radius:4px;background:#fff}
+.form-iframe{width:100%;height:720px;border:0;border-radius:4px;background:transparent}
 @container (min-width:340px){.form-iframe{height:650px}}
 @container (min-width:420px){.form-iframe{height:590px}}
 @container (min-width:520px){.form-iframe{height:510px}}
