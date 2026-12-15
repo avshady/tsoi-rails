@@ -17,6 +17,8 @@ Rails.application.routes.draw do
   get "/summit/privacy-policy", to: "pages#summit_privacy", as: :summit_privacy
   get "/summit/terms-and-conditions", to: "pages#summit_terms", as: :summit_terms
   get "/registration", to: "pages#registration"
+  # Paid-ads registration landing page (Ultra-Lead form, thank-you redirect)
+  get "/register",     to: "pages#register"
   # The 5% Showcase page is down for now
   get "/summit/recognitions", to: redirect("/summit")
   get "/thank-you",    to: "pages#thank_you"
