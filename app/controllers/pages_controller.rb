@@ -276,10 +276,6 @@ class PagesController < ApplicationController
     render layout: false
   end
 
-  def register
-    render layout: false
-  end
-
   def thank_you
     render layout: false
   end

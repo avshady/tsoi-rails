@@ -16,9 +16,10 @@ Rails.application.routes.draw do
   get "/summit",      to: "pages#summit"
   get "/summit/privacy-policy", to: "pages#summit_privacy", as: :summit_privacy
   get "/summit/terms-and-conditions", to: "pages#summit_terms", as: :summit_terms
+  # PAID-ADS LANDING PAGE. Not linked from anywhere on the site (ads, QR codes and
+  # social posts point here). Leads go to Ultra-Lead, not the Inquiry table.
+  # View: app/views/pages/registration.html.erb  Assets: public/ads-landing/
   get "/registration", to: "pages#registration"
-  # Paid-ads registration landing page (Ultra-Lead form, thank-you redirect)
-  get "/register",     to: "pages#register"
   # The 5% Showcase page is down for now
   get "/summit/recognitions", to: redirect("/summit")
   get "/thank-you",    to: "pages#thank_you"
