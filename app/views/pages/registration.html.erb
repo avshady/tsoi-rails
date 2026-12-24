@@ -239,42 +239,55 @@ label.invalid input,label.invalid select,label.invalid .phone-field{border-color
 .aud-card h3{font-size:1.1rem;font-weight:700;line-height:1.3;letter-spacing:-.025em;margin:0 0 8px;max-width:210px}
 .aud-card p{color:#52525f;font-size:.86rem;line-height:1.55}
 
+/* Featured speakers and the matching portraits in the programme */
+.speakers{padding:60px 0 70px}
+.speakers .section-heading{margin-bottom:28px}
+.speakers .eyebrow{margin-bottom:12px}
+.speaker-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 30px}
+.speaker{display:grid;grid-template-columns:84px minmax(0,1fr);gap:18px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);min-width:0}
+.speaker h3{font-size:1.16rem;font-weight:700;letter-spacing:-.025em;line-height:1.35}
+.speaker p{margin-top:4px;font-size:.955rem;line-height:1.38;color:var(--muted);text-wrap:pretty}
+.face{display:block;overflow:hidden;border-radius:50%;width:84px;height:84px;background:#ebe3ff}
+.face.lakshmi,.face.kulkarni,.face.mundra{background:#ffe3ee}
+.face img{position:relative;top:-13%;width:100%;height:auto;max-width:none}
+.face.lakshmi img{top:-20%}
+.face.swati img{top:-24%}
+.face.nadig img{width:134%;left:-17%;top:-31%}
+.face.kulkarni img{width:143.69%;left:-18.87%;top:-5.13%}
+.face.mundra img{top:0}
+
 /* day */
+.programme{padding:68px 0}
+.programme .section-heading{margin-bottom:36px}
+.programme .section-heading p{text-wrap:pretty}
+.programme .eyebrow{margin-bottom:14px}
 .day-wrap{border:1px solid var(--line);background:#fff;overflow:hidden}
 .day-head{display:grid;grid-template-columns:repeat(4,1fr)}
-.day-head div{padding:18px 24px}
+.day-head div{padding:18px 22px}
 .day-head div:nth-child(1){background:#e8dafa}.day-head div:nth-child(2){background:#f6d1e1}.day-head div:nth-child(3){background:#ba98e8}.day-head div:nth-child(4){background:#e8b4d0}
 .day-head div span{display:block;font-size:.6875rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
 .day-head div strong{font-size:1.05rem;font-weight:700;letter-spacing:-.02em}
 .day-cols{display:grid;grid-template-columns:repeat(4,1fr)}
-.day-col{padding:22px 24px 26px}
+.day-col{padding:14px 22px 18px}
 .day-col+.day-col{border-left:1px solid var(--line)}
 .day-col ul{list-style:none;margin:0;padding:0}
-.day-col li{padding:12px 0;border-bottom:1px solid var(--line)}
+.day-col li{padding:13px 0;border-bottom:1px solid var(--line)}
 .day-col li:last-child{border-bottom:0}
-.day-col time{display:block;font-size:.72rem;font-weight:600;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
-.day-col strong{display:block;font-size:1rem;font-weight:700;line-height:1.3;letter-spacing:-.015em;margin-top:2px}
-.day-col small{display:block;color:var(--muted);font-size:.84rem;line-height:1.45;margin-top:2px}
+.day-col time{display:block;font-size:.7625rem;font-weight:600;letter-spacing:.07em;color:var(--accent-deep);text-transform:uppercase}
+.day-col strong{display:block;text-wrap:pretty;font-size:1rem;font-weight:700;line-height:1.3;letter-spacing:-.015em;margin-top:2px}
+.day-col small{display:block;color:var(--muted);font-size:.84rem;line-height:1.45;margin-top:3px}
+.day-col .talk{display:grid;grid-template-columns:minmax(0,1fr) 46px;align-items:center;gap:9px}
+.talk .face{width:46px;height:46px}
+.talk small{font-size:.86rem;color:#51475e;font-weight:500}
 .day-mobile-title{display:none}
 .fineprint{font-size:.8rem;color:var(--muted);margin-top:16px}
-.fineprint.center{text-align:center;margin-top:26px}
 .cta-band{margin-top:30px;border:1px solid var(--lilac-line);background:var(--lilac);border-radius:8px;padding:28px 32px;display:flex;justify-content:space-between;align-items:center;gap:30px}
 .cta-band strong{display:block;font-size:1.55rem;font-weight:800;letter-spacing:-.04em;line-height:1.15}
 .cta-band p{margin:5px 0 0;color:var(--muted)}
 .cta-band .actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
 .cta-band .btn-outline{background:#fff}
 
-/* speakers: list entries */
-.speaker-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 30px}
-.speaker{display:grid;grid-template-columns:80px 1fr;column-gap:16px;align-content:center;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);min-width:0}
-.speaker img,.speaker .mono{grid-row:1/span 3;width:80px;height:80px;border-radius:8px;object-fit:cover;object-position:center top;background:var(--surface)}
-.speaker .mono{display:grid;place-items:center;background:#efe6fc;color:var(--accent);font-weight:600;font-size:1.5rem}
-.speaker h3{grid-column:2;font-size:1.0625rem;font-weight:700;letter-spacing:-.025em;line-height:1.35;align-self:end}
-.speaker p{grid-column:2;font-size:.875rem;line-height:1.5;color:var(--muted);align-self:start}
-.speaker .status{grid-column:2;justify-self:start;margin-top:4px;padding:2px 7px;border-radius:4px;background:var(--pink-tint);color:#92254f;font-size:.6875rem;line-height:1.5}
-
 /* advisory council: cards */
-.council{margin-top:112px;padding-top:112px;border-top:1px solid var(--line)}
 .council-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:900px;margin-inline:auto}
 .council-card{background:var(--card);border:1px solid rgba(0,0,0,.09);border-radius:24px;overflow:hidden;min-width:0}
 .council-card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center top;background:#d9dde6}
@@ -401,8 +414,12 @@ label.invalid input,label.invalid select,label.invalid .phone-field{border-color
   .cta-band{padding:24px 20px}
   .cta-band strong{font-size:1.35rem}
   .cta-band .actions,.cta-band .actions .btn{width:100%}
+  .speakers,.programme{padding:48px 0}
   .speaker-grid{grid-template-columns:1fr}
-  .council{margin-top:72px;padding-top:72px}
+  .speaker{grid-template-columns:68px minmax(0,1fr);gap:14px;padding:16px 0}
+  .speaker .face{width:68px;height:68px}
+  .speaker h3{font-size:1.0625rem}
+  .speaker p{font-size:.9rem}
   .council-grid{grid-template-columns:1fr 1fr;gap:12px}
   .council-card{border-radius:16px}
   .council-card h3{font-size:.95rem;margin:12px 12px 3px}
@@ -604,8 +621,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
+  <!-- FEATURED SPEAKERS -->
+  <section class="sec sec-white speakers">
+    <div class="container">
+      <div class="section-heading center reveal">
+        <div class="eyebrow tag">Featured speakers</div><h2>Voices on the stage.</h2>
+      </div>
+      <div class="speaker-grid reveal">
+        <article class="speaker">
+          <span class="face kulkarni"><img src="/ads-landing/assets/img/agenda/kulkarni.webp" alt="Lt Gen Surendra Kulkarni" loading="lazy" decoding="async" width="480" height="469"></span>
+          <div><h3>Lt Gen Surendra Kulkarni</h3><p>Building an Institution That Outlasts You</p></div>
+        </article>
+        <article class="speaker">
+          <span class="face malpani"><img src="/ads-landing/assets/img/agenda/malpani.webp" alt="Dr Sanjay Malpani" loading="lazy" decoding="async" width="285" height="356"></span>
+          <div><h3>Dr Sanjay Malpani</h3><p>Keynote</p></div>
+        </article>
+        <article class="speaker">
+          <span class="face lakshmi"><img src="/ads-landing/assets/img/agenda/lakshmi.webp" alt="Lakshmi Kumar" loading="lazy" decoding="async" width="285" height="356"></span>
+          <div><h3>Lakshmi Kumar</h3><p>Students Take Over</p></div>
+        </article>
+        <article class="speaker">
+          <span class="face swati"><img src="/ads-landing/assets/img/agenda/swati.webp" alt="Dr Swati Popat Vats" loading="lazy" decoding="async" width="285" height="356"></span>
+          <div><h3>Dr Swati Popat Vats</h3><p>The Indian Classroom at a Crossroads</p></div>
+        </article>
+        <article class="speaker">
+          <span class="face nadig"><img src="/ads-landing/assets/img/agenda/nadig.webp" alt="Devika Nadig" loading="lazy" decoding="async" width="514" height="643"></span>
+          <div><h3>Devika Nadig</h3><p>Workshop · The Fascinating Process of Learning</p></div>
+        </article>
+        <article class="speaker">
+          <span class="face mundra"><img src="/ads-landing/assets/img/agenda/mundra.webp" alt="Saurabh Mundra" loading="lazy" decoding="async" width="360" height="360"></span>
+          <div><h3>Saurabh Mundra</h3><p>The Two Sigma Way</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- THE DAY -->
-  <section class="sec sec-off">
+  <section class="sec sec-off programme">
     <div class="container">
       <div class="section-heading reveal">
         <div><div class="eyebrow">A day built for participation</div><h2>Ideas. Conversations. <em>Something to take back.</em></h2></div>
@@ -622,23 +674,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="day-col"><div class="day-mobile-title">Morning</div><ul>
             <li><time>8:45 AM</time><strong>Arrival and registration</strong><small>Experience zone opens</small></li>
             <li><time>9:45 AM</time><strong>Opening performance</strong><small>By school students</small></li>
-            <li><time>10:00 AM</time><strong>Building an Institution That Outlasts You</strong><small>Lt Gen Surendra Kulkarni</small></li>
+            <li class="talk">
+              <div><time>10:00 AM</time><strong>Building an Institution That Outlasts You</strong><small>Lt Gen Surendra Kulkarni</small></div>
+              <span class="face kulkarni"><img src="/ads-landing/assets/img/agenda/kulkarni.webp" alt="" loading="lazy" decoding="async" width="480" height="469"></span>
+            </li>
             <li><time>10:30 AM</time><strong>Awards · Category 1</strong></li>
-            <li><time>10:45 AM</time><strong>Keynote</strong><small>Dr Sanjay Malpani</small></li>
+            <li class="talk">
+              <div><time>10:45 AM</time><strong>Keynote</strong><small>Dr Sanjay Malpani</small></div>
+              <span class="face malpani"><img src="/ads-landing/assets/img/agenda/malpani.webp" alt="" loading="lazy" decoding="async" width="285" height="356"></span>
+            </li>
           </ul></div>
           <div class="day-col"><div class="day-mobile-title">Midday</div><ul>
-            <li><time>11:25 AM</time><strong>Students Take Over</strong><small>Students lead the session</small></li>
+            <li class="talk">
+              <div><time>11:25 AM</time><strong>Students Take Over</strong><small>Lakshmi Kumar</small></div>
+              <span class="face lakshmi"><img src="/ads-landing/assets/img/agenda/lakshmi.webp" alt="" loading="lazy" decoding="async" width="285" height="356"></span>
+            </li>
             <li><time>11:45 AM</time><strong>Awards · Category 2</strong></li>
             <li><time>12:00 PM</time><strong>Tea</strong></li>
-            <li><time>12:20 PM</time><strong>The Indian Classroom at a Crossroads</strong></li>
+            <li class="talk">
+              <div><time>12:20 PM</time><strong>The Indian Classroom at a Crossroads</strong><small>Dr Swati Popat Vats</small></div>
+              <span class="face swati"><img src="/ads-landing/assets/img/agenda/swati.webp" alt="" loading="lazy" decoding="async" width="285" height="356"></span>
+            </li>
             <li><time>12:50 PM</time><strong>Awards · Category 3</strong></li>
             <li><time>1:05 PM</time><strong>Lunch</strong></li>
           </ul></div>
           <div class="day-col"><div class="day-mobile-title">Afternoon</div><ul>
             <li><time>2:05 PM</time><strong>Awards · Category 4</strong></li>
-            <li><time>2:20 PM</time><strong>Workshop</strong><small>Hands-on, in the main hall</small></li>
+            <li class="talk">
+              <div><time>2:20 PM</time><strong>Workshop</strong><small>Devika Nadig</small></div>
+              <span class="face nadig"><img src="/ads-landing/assets/img/agenda/nadig.webp" alt="" loading="lazy" decoding="async" width="514" height="643"></span>
+            </li>
             <li><time>3:50 PM</time><strong>High tea</strong></li>
-            <li><time>4:05 PM</time><strong>The Two Sigma Way</strong></li>
+            <li class="talk">
+              <div><time>4:05 PM</time><strong>The Two Sigma Way</strong><small>Saurabh Mundra</small></div>
+              <span class="face mundra"><img src="/ads-landing/assets/img/agenda/mundra.webp" alt="" loading="lazy" decoding="async" width="360" height="360"></span>
+            </li>
             <li><time>4:25 PM</time><strong>Awards · Category 5</strong></li>
             <li><time>4:40 PM</time><strong>Blueprint session and closing</strong></li>
             <li><time>5:10 PM</time><strong>Networking and experience zone</strong></li>
@@ -662,22 +732,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
-  <!-- PEOPLE -->
+  <!-- ADVISORY COUNCIL -->
   <section class="sec sec-white">
     <div class="container">
-      <div class="section-heading center reveal">
-        <div class="eyebrow tag">Featured speakers</div><h2>Voices on the stage.</h2>
-      </div>
-      <div class="speaker-grid reveal">
-        <article class="speaker"><div class="mono" role="img" aria-label="Lt Gen Surendra Kulkarni">SK</div><h3>Lt Gen Surendra Kulkarni</h3><p>Topic: Building an Institution That Outlasts You</p><span class="status">Provisional</span></article>
-        <article class="speaker"><img src="/ads-landing/assets/img/speaker-sanjay-malpani.webp" alt="Dr Sanjay Malpani" loading="lazy" width="160" height="160"><h3>Dr Sanjay Malpani</h3><p>Topic: to be announced</p></article>
-        <article class="speaker"><img src="/ads-landing/assets/img/speaker-lakshmi-kumar.webp" alt="Lakshmi Kumar" loading="lazy" width="160" height="160"><h3>Lakshmi Kumar</h3><p>Topic: Students Take Over</p></article>
-        <article class="speaker"><img src="/ads-landing/assets/img/speaker-swati-popat-vats.webp" alt="Dr Swati Popat Vats" loading="lazy" width="160" height="160"><h3>Dr Swati Popat Vats</h3><p>Topic: The Indian Classroom at a Crossroads</p></article>
-        <article class="speaker"><img src="/ads-landing/assets/img/speaker-devika-nadig.webp" alt="Devika Nadig" loading="lazy" width="160" height="160"><h3>Devika Nadig</h3><p>Workshop · topic to be announced</p></article>
-        <article class="speaker"><div class="mono" role="img" aria-label="Saurabh Mundra">SM</div><h3>Saurabh Mundra</h3><p>Topic: The Two Sigma Way</p></article>
-      </div>
-      <p class="fineprint center">Programme subject to change. Speaker participation is subject to reconfirmation for 10th January 2027.</p>
-
       <div class="council">
         <div class="section-heading center reveal">
           <div class="eyebrow tag">Advisory Council</div><h2>The people helping shape the TSOI conversation</h2>
