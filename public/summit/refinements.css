@@ -302,7 +302,7 @@ body { overflow-x: clip; }
 #speakers .face.lakshmi, #speakers .face.kulkarni, #speakers .face.mundra { background: #ffe3ee; }
 #speakers .face img { position: relative; top: -13%; width: 100%; height: auto; max-width: none; }
 #speakers .face.lakshmi img { top: -20%; }
-#speakers .face.swati img { top: -24%; }
+#speakers .face.kajal img { top: 0; }
 #speakers .face.nadig img { width: 134%; left: -17%; top: -31%; }
 #speakers .face.kulkarni img { width: 143.69%; left: -18.87%; top: -5.13%; }
 #speakers .face.mundra img { top: 0; }
