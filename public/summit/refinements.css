@@ -320,3 +320,13 @@ body { overflow-x: clip; }
 
 #speakers .speakers-actions { display: flex; justify-content: center; margin-top: 36px; }
 @media (max-width: 639px) { #speakers .programme-download { white-space: normal; text-align: center; } }
+
+#speakers .speaker { align-items:start; }
+#speakers .speaker .speaker-designation { display:block; font-size:.875rem; line-height:1.36; margin-top:3px; color:#6527d9; text-wrap:pretty; }
+#speakers .speaker .speaker-designation span { display:block; }
+#speakers .speaker .speaker-designation span + span { margin-top:3px; }
+#speakers .speaker .speaker-topic { margin-top:7px; }
+@media(max-width:720px) {
+  #speakers .speaker .speaker-designation { font-size:.84rem; }
+  #speakers .speaker .speaker-topic { margin-top:6px; }
+}

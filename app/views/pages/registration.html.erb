@@ -439,6 +439,16 @@ label.invalid input,label.invalid select,label.invalid .phone-field{border-color
   .mobile-sticky .btn{flex:1;min-height:50px;padding:11px 14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}.timeline-card.reveal{transform:rotate(2.5deg)}}
+
+.speakers .speaker { align-items:start; }
+.speakers .speaker .speaker-designation { display:block; font-size:.875rem; line-height:1.36; margin-top:3px; color:#6527d9; text-wrap:pretty; }
+.speakers .speaker .speaker-designation span { display:block; }
+.speakers .speaker .speaker-designation span + span { margin-top:3px; }
+.speakers .speaker .speaker-topic { margin-top:7px; }
+@media(max-width:720px) {
+  .speakers .speaker .speaker-designation { font-size:.84rem; }
+  .speakers .speaker .speaker-topic { margin-top:6px; }
+}
 </style>
 </head>
 <body class="no-js">
@@ -630,27 +640,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="speaker-grid reveal">
         <article class="speaker">
           <span class="face kulkarni"><img src="/ads-landing/assets/img/agenda/kulkarni.webp" alt="Lt Gen Surendra Kulkarni" loading="lazy" decoding="async" width="480" height="469"></span>
-          <div><h3>Lt Gen Surendra Kulkarni</h3><p>Building an Institution That Outlasts You</p></div>
+          <div><h3>Lt Gen Surendra Kulkarni</h3><span class="speaker-designation"><span>Former Director, Mayo College, Ajmer</span></span><p class="speaker-topic">Building an Institution That Outlasts You</p></div>
         </article>
         <article class="speaker">
           <span class="face malpani"><img src="/ads-landing/assets/img/agenda/malpani.webp" alt="Dr Sanjay Malpani" loading="lazy" decoding="async" width="285" height="356"></span>
-          <div><h3>Dr Sanjay Malpani</h3><p>Keynote</p></div>
+          <div><h3>Dr Sanjay Malpani</h3><span class="speaker-designation"><span>Chairman, Dhruv Global School</span></span><p class="speaker-topic">Nurturing confidence through education</p></div>
         </article>
         <article class="speaker">
           <span class="face lakshmi"><img src="/ads-landing/assets/img/agenda/lakshmi.webp" alt="Lakshmi Kumar" loading="lazy" decoding="async" width="285" height="356"></span>
-          <div><h3>Lakshmi Kumar</h3><p>Students Take Over</p></div>
+          <div><h3>Lakshmi Kumar</h3><span class="speaker-designation"><span>Director, Avasara Academy</span></span><p class="speaker-topic">Students Take Over</p></div>
         </article>
         <article class="speaker">
           <span class="face kajal"><img src="/ads-landing/assets/img/agenda/kajal-chhatija.webp?v=2" alt="Dr. Kajal Chhatija" loading="lazy" decoding="async" width="466" height="540"></span>
-          <div><h3>Dr. Kajal Chhatija</h3><p>AI vs HI: Who Will Shape the Future of Education?</p></div>
+          <div><h3>Dr. Kajal Chhatija</h3><span class="speaker-designation"><span>Author, Trainer &amp; Founder, EduDrone&nbsp;-&nbsp;WE&nbsp;CONNECT</span><span>Academic Director, United International School, Pune</span></span><p class="speaker-topic">AI vs HI: Who Will Shape the Future of Education?</p></div>
         </article>
         <article class="speaker">
           <span class="face nadig"><img src="/ads-landing/assets/img/agenda/nadig.webp" alt="Devika Nadig" loading="lazy" decoding="async" width="514" height="643"></span>
-          <div><h3>Devika Nadig</h3><p>Workshop · The Fascinating Process of Learning</p></div>
+          <div><h3>Devika Nadig</h3><span class="speaker-designation"><span>Director, Shikshangan Education Initiatives</span></span><p class="speaker-topic">Workshop · The Fascinating Process of Learning</p></div>
         </article>
         <article class="speaker">
           <span class="face mundra"><img src="/ads-landing/assets/img/agenda/mundra.webp" alt="Saurabh Mundra" loading="lazy" decoding="async" width="360" height="360"></span>
-          <div><h3>Saurabh Mundra</h3><p>The Two Sigma Way</p></div>
+          <div><h3>Saurabh Mundra</h3><span class="speaker-designation"><span>Director, Two Sigma Schools</span></span><p class="speaker-topic">The Two Sigma Way</p></div>
         </article>
       </div>
     </div>
@@ -680,7 +690,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </li>
             <li><time>10:30 AM</time><strong>Awards · Category 1</strong></li>
             <li class="talk">
-              <div><time>10:45 AM</time><strong>Keynote</strong><small>Dr Sanjay Malpani</small></div>
+              <div><time>10:45 AM</time><strong>Nurturing confidence through education</strong><small>Dr Sanjay Malpani</small></div>
               <span class="face malpani"><img src="/ads-landing/assets/img/agenda/malpani.webp" alt="" loading="lazy" decoding="async" width="285" height="356"></span>
             </li>
           </ul></div>
