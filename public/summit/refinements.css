@@ -241,6 +241,10 @@ body { overflow-x: clip; }
 .programme-note p { font-size: 14.3px; }
 #partners .partner-logo-slot { width: 170px; height: 80px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
 #partners .partner-logo-slot .featured-logo-img { width: auto; height: auto; max-width: 170px; max-height: 48px; object-fit: contain; }
+#partners .partner-logo-slot .school-for-all { max-height: 62px; }
+@media (prefers-reduced-motion: reduce) {
+  #partners .partners-track > [aria-hidden="true"] { display: none; }
+}
 #partners .partner-wordmark { width: 170px; text-align: center; flex-shrink: 0; font-size: 28px; }
 @media (max-width: 700px) {
   .panel-tab-label { font-size: 26.4px; }
